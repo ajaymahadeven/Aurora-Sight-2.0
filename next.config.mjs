@@ -6,6 +6,22 @@ import './src/env.js';
 /** @type {import('next').NextConfig} */
 const nextConfig = {
     // The first version of the app used different routes
+    // The service worker must never be cached, so updates reach users promptly
+    async headers() {
+        return [
+            {
+                source: '/sw.js',
+                headers: [
+                    {
+                        key: 'Cache-Control',
+                        value: 'no-cache, no-store, must-revalidate',
+                    },
+                    { key: 'Service-Worker-Allowed', value: '/' },
+                ],
+            },
+        ];
+    },
+
     async redirects() {
         return [
             { source: '/graphs', destination: '/activity', permanent: true },
