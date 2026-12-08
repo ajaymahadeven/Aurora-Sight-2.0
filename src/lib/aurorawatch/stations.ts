@@ -40,7 +40,7 @@ export async function parseNetwork(xml: string): Promise<Network> {
             const endedAt = s.end_datetime?.[0]?.datetime?.[0];
             return {
                 id: s.$.id,
-                name: String(s.location?.[0] ?? s.abbreviation?.[0]).replace(
+                name: String(s.location?.[0] ?? s.abbreviation[0]).replace(
                     /, UK$/,
                     '',
                 ),
