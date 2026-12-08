@@ -6,14 +6,21 @@ This is a ground-up redesign of the original MERN-stack Aurora Sight.
 
 ## Screens
 
-| Screen       | What it does                                                                                               |
-| ------------ | ---------------------------------------------------------------------------------------------------------- |
-| **Tonight**  | One clear verdict, region guidance by eye and by camera, recent activity, and a warning if data is delayed |
-| **Activity** | An accessible chart of hourly readings, with simple and detailed views                                     |
-| **Stations** | The magnetometer networks behind the data                                                                  |
-| **Guide**    | What the colours mean, how to see the aurora, a glossary and FAQ, plus settings and credits                |
+| Screen       | What it does                                                                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Tonight**  | One clear verdict, region guidance by eye and by camera, tonight's sky (darkness, moon, cloud), recent activity, and a warning if data is delayed |
+| **Activity** | An accessible chart of hourly readings, with simple and detailed views                                                                            |
+| **Stations** | The magnetometer networks behind the data                                                                                                         |
+| **Guide**    | What the colours mean, how to see the aurora, a glossary and FAQ, plus settings and credits                                                       |
 
 Night vision is a dim red palette that keeps your eyes adjusted to the dark.
+
+## Offline, install and sharing
+
+- **Installable.** A web app manifest and generated icons let people add it to their home screen (`npm run generate-icons` rebuilds the icons).
+- **Offline.** A small service worker (`public/sw.js`) caches build assets and the AuroraWatch data routes, and falls back to the last good copy when the network or our proxy fails. The UI always labels how old a reading is. It is registered in production only.
+- **Tonight's sky.** Sunset, astronomical night and moon phase are calculated on the device with `suncalc`. Cloud cover comes from [Open-Meteo](https://open-meteo.com/) through `/api/conditions`. The user's place is chosen from a list or shared once, rounded to about 10 km, and kept in local storage.
+- **Sharing.** `/opengraph-image` renders the current status as a link preview, and the Share button uses the device's share sheet.
 
 ## Data
 
