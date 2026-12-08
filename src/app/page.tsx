@@ -6,6 +6,7 @@ import ActivityStrip from '@/components/aurora/ActivityStrip';
 import FreshnessNote from '@/components/aurora/FreshnessNote';
 import LoadError from '@/components/aurora/LoadError';
 import RegionList from '@/components/aurora/RegionList';
+import ShareButton from '@/components/aurora/ShareButton';
 import VerdictCard from '@/components/aurora/VerdictCard';
 import PageHeader from '@/components/shell/PageHeader';
 import ConditionsCard from '@/components/sky/ConditionsCard';
@@ -71,6 +72,7 @@ export default function TonightPage() {
                             stale={isStale(status.data.datetime)}
                         />
                         <FreshnessNote updated={status.data.datetime} />
+                        <ShareButton level={level} />
                         <ConditionsCard />
                         <RegionList level={level} />
                         {activity.data && (

@@ -14,6 +14,7 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
+    metadataBase: new URL(siteConfig.url),
     title: siteConfig.title,
     applicationName: siteConfig.title,
 
@@ -21,6 +22,15 @@ export const metadata: Metadata = {
     keywords: siteConfig.keywords,
 
     creator: siteConfig.creator,
+
+    openGraph: {
+        type: 'website',
+        siteName: siteConfig.title,
+        title: siteConfig.title,
+        description:
+            'Can you see the aurora from the UK tonight? The current alert level in plain English.',
+    },
+    twitter: { card: 'summary_large_image' },
 
     icons: {
         icon: [
