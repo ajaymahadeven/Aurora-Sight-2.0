@@ -9,7 +9,11 @@ import { Providers } from '@/providers/providers';
 
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'] });
+const inter = Inter({
+    subsets: ['latin'],
+    variable: '--font-inter',
+    display: 'swap',
+});
 
 export const metadata: Metadata = {
     title: siteConfig.title,
@@ -27,7 +31,11 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="en" suppressHydrationWarning={true}>
+        <html
+            lang="en"
+            className={inter.variable}
+            suppressHydrationWarning={true}
+        >
             <head>
                 <link
                     rel="icon"
@@ -42,7 +50,7 @@ export default function RootLayout({
                     sizes="<generated>"
                 />
             </head>
-            <body className={inter.className}>
+            <body>
                 <Providers>
                     <DevelopmentBanner />
                     <DesktopNav />

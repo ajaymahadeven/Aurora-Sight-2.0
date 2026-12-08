@@ -2,7 +2,7 @@ import React from 'react';
 
 import { getLocalisedTime } from '@/utils/helpers/getLocalisedTime';
 
-const githubLink = 'https://github.com/thenameisajay';
+const githubLink = 'https://github.com/ajaymahadeven';
 
 export default function Footer() {
     return (
