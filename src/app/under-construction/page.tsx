@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { Barricade } from '@phosphor-icons/react';
+import { Construction } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
@@ -20,17 +20,13 @@ import { Button } from '@/components/ui/button';
 
 export default function Page() {
     return (
-        <div className="absolute flex h-dvh w-full flex-col items-center justify-center">
+        <div className="flex min-h-[70dvh] w-full flex-col items-center justify-center">
             <div className="space-y-2 text-center">
-                <Barricade
-                    size={100}
-                    weight="duotone"
-                    className="inline-block"
-                />
+                <Construction size={100} className="inline-block" />
 
                 <div className="h-1"></div>
                 <div className="mx-2 text-center">
-                    <p className="font-medium/relaxed mx-auto max-w-[600px] text-black md:text-3xl md:font-semibold dark:text-gray-400">
+                    <p className="font-medium/relaxed text-foreground mx-auto max-w-[600px] md:text-3xl md:font-semibold">
                         This feature is under construction. Please check back
                         soon!
                     </p>

@@ -12,7 +12,7 @@ const Header = () => {
     return (
         <>
             <HeadBanner title={heading} description={description} />
-            <div className="mt-4 flex h-14 w-14 items-center justify-center rounded-md bg-black sm:h-20 sm:w-20 md:h-28 md:w-28">
+            <div className="bg-fill-strong mt-4 flex h-14 w-14 items-center justify-center rounded-md sm:h-20 sm:w-20 md:h-28 md:w-28">
                 <Image
                     src="/aurora-watch-logo.png"
                     alt="Aurora Sight 2.0 Logo"
@@ -28,7 +28,7 @@ const Header = () => {
 
 const Content = () => {
     return (
-        <div className="mx-auto max-w-md flex-col space-y-4 rounded-md border border-gray-100 p-4 text-center md:max-w-lg lg:max-w-3xl">
+        <div className="border-separator mx-auto max-w-md flex-col space-y-4 rounded-md border p-4 text-center md:max-w-lg lg:max-w-3xl">
             <div>
                 <h2 className="text-lg md:text-xl lg:text-2xl">
                     This app uses data from{' '}

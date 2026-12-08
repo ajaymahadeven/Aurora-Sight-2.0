@@ -2,8 +2,8 @@
 
 import React, { useEffect } from 'react';
 
-import { XSquare } from '@phosphor-icons/react';
 import dayjs from 'dayjs';
+import { X } from 'lucide-react';
 import { useLocalStorage } from 'usehooks-ts';
 
 import { Button } from '@/components/ui/button';
@@ -45,7 +45,7 @@ export default function DevelopmentBanner() {
     if (isDismissed) return <></>;
 
     return (
-        <div className="flex items-center justify-evenly border-b border-stone-950">
+        <div className="border-separator flex items-center justify-evenly border-b">
             <div className="flex w-full items-center justify-center p-3 text-center md:p-4">
                 <div className="">
                     <p className="text-center text-xs font-medium md:text-base">
@@ -59,7 +59,7 @@ export default function DevelopmentBanner() {
                     className="flex items-center"
                     onClick={handleDismiss}
                 >
-                    <XSquare size={32} />
+                    <X size={24} />
                 </Button>
             </div>
         </div>

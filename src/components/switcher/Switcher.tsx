@@ -14,10 +14,10 @@ export default function Switcher({ switcherData }: SwitcherProps) {
             {switcherData.map((item) => (
                 <div
                     key={item.href}
-                    className="w-52 items-center justify-center rounded-sm bg-slate-50 md:flex md:h-40 lg:w-80"
+                    className="bg-card w-52 items-center justify-center rounded-sm md:flex md:h-40 lg:w-80"
                 >
                     <Link href={item.href}>
-                        <div className="mx-2 my-5 flex h-32 flex-col items-center justify-center rounded-md hover:bg-slate-200 md:w-48">
+                        <div className="hover:bg-fill mx-2 my-5 flex h-32 flex-col items-center justify-center rounded-md md:w-48">
                             {item.icon && item.icon}
                             <div className="h-2"></div>
                             {/* Spacer */}

@@ -37,7 +37,7 @@ const APIStatusCard = ({
         <Card className="relative mx-4 mt-3 overflow-y-scroll md:w-96">
             <CardHeader>
                 <CardTitle className="text-1xl md:text-2xl">{title}</CardTitle>
-                <CardDescription className="text-gray-500 md:text-base">
+                <CardDescription className="text-label-2 md:text-base">
                     {description}
                 </CardDescription>
             </CardHeader>

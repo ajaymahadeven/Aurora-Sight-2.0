@@ -62,7 +62,7 @@ const StatusCard = memo(({ data, refresh, dateUpdated }: StatusCardProps) => {
         <Card className="relative mx-4 mt-3 overflow-y-scroll md:w-96">
             <CardHeader>
                 <CardTitle className="text-1xl md:text-3xl">Status</CardTitle>
-                <CardDescription className="text-gray-500 md:text-base">
+                <CardDescription className="text-label-2 md:text-base">
                     {statusDescription}
                 </CardDescription>
             </CardHeader>
@@ -77,7 +77,7 @@ const StatusCard = memo(({ data, refresh, dateUpdated }: StatusCardProps) => {
                     </div>
                 </div>
                 <div className="flex w-full items-center justify-center text-center">
-                    <p className="mt-2 text-sm text-gray-600 md:text-base">
+                    <p className="text-label-2 mt-2 text-sm md:text-base">
                         {statusMeaning}
                     </p>
                 </div>
@@ -87,11 +87,11 @@ const StatusCard = memo(({ data, refresh, dateUpdated }: StatusCardProps) => {
                     Refresh
                 </Button>
                 <div className="flex flex-col items-center justify-center">
-                    <p className="mt-2 text-xs text-gray-600 md:text-sm">
+                    <p className="text-label-2 mt-2 text-xs md:text-sm">
                         <span>API Last Updated:</span>{' '}
                         {getRelativeTime(new Date(datetime))}
                     </p>
-                    <p className="mt-2 text-xs text-gray-600 md:text-sm">
+                    <p className="text-label-2 mt-2 text-xs md:text-sm">
                         <span>Last Refreshed:</span>{' '}
                         {getRelativeTime(dateUpdated)}
                     </p>

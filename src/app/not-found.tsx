@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 
-import { SmileyXEyes } from '@phosphor-icons/react';
+import { Frown } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
@@ -22,13 +22,13 @@ export default function NotFoundComponent() {
     return (
         <div className="absolute flex h-dvh w-full flex-col items-center justify-center">
             <div className="space-y-2 text-center">
-                <SmileyXEyes size={90} className="inline-block" weight="fill" />
+                <Frown size={90} className="inline-block" />
 
                 <div className="space-y-2 text-center">
                     <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                         Not Found
                     </h1>
-                    <p className="mx-auto max-w-[600px] text-black md:text-xl/relaxed dark:text-gray-400">
+                    <p className="text-foreground mx-auto max-w-[600px] md:text-xl/relaxed">
                         The page you were looking for is gone, and no one knows
                         where it is.
                     </p>

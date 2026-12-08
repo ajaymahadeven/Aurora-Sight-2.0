@@ -19,7 +19,6 @@
     },
     "dependencies": {
         "@nivo/bar": "^0.99.0",
-        "@phosphor-icons/react": "^2.1.5",
         "@radix-ui/react-dialog": "^1.0.5",
         "@radix-ui/react-scroll-area": "^1.0.5",
         "@radix-ui/react-slot": "^1.0.2",
