@@ -28,7 +28,9 @@ const GenericResponsiveBar = ({ data }: ActivityPlotGraphTypes) => {
             valueScale={{ type: 'linear' }}
             indexScale={{ type: 'band', round: true }}
             colors={(bar) =>
-                bar.data.color === 'green' ? 'yellowgreen' : bar.data.color
+                bar.data.color === 'green'
+                    ? 'yellowgreen'
+                    : String(bar.data.color)
             }
             borderColor={{
                 from: 'color',
