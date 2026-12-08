@@ -1,4 +1,4 @@
-# Aurora Sight 2.0
+# Aurora Sight
 
 Can you see the aurora from the UK tonight? Aurora Sight shows the current aurora alert level from [AuroraWatch UK](https://aurorawatch.lancs.ac.uk/) in plain English, with where in the UK it might be visible, recent geomagnetic activity, and a guide for beginners and keen sky watchers.
 

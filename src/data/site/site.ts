@@ -5,7 +5,7 @@ const url = (
 ).replace(/\/+$/, '');
 
 export const siteConfig = {
-    title: 'Aurora Sight 2.0',
+    title: 'Aurora Sight',
     url,
     /** Default page title: the words people actually search for. */
     seoTitle: 'Aurora Sight: UK aurora alert and northern lights tonight',
