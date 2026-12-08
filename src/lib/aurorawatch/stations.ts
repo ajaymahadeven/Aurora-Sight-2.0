@@ -35,7 +35,7 @@ export async function parseNetwork(xml: string): Promise<Network> {
     if (!root) throw new Error('Unexpected XML: missing project');
 
     const stations: Station[] = (root.site ?? [])
-        .filter((s: any) => !/^TEST/i.test(s.abbreviation?.[0] ?? ''))
+        .filter((s: any) => !/^TEST/i.test(String(s.abbreviation?.[0] ?? '')))
         .map((s: any): Station => {
             const endedAt = s.end_datetime?.[0]?.datetime?.[0];
             return {
