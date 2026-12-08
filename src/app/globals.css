@@ -128,6 +128,7 @@
     --color-tint-fill: var(--tint-fill);
     --color-on-tint: var(--on-tint);
 
+    --color-destructive-text: var(--destructive-text);
     --color-status-green: var(--status-green);
     --color-status-yellow: var(--status-yellow);
     --color-status-amber: var(--status-amber);
