@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
+import CreditButton from '@/components/credit/CreditButton';
 import { cn } from '@/lib/utils';
 
 interface PageHeaderProps {
@@ -39,14 +40,18 @@ export default function PageHeader({
         <>
             <div
                 aria-hidden={!collapsed}
+                inert={!collapsed}
                 className={cn(
                     'material-regular border-separator pt-safe fixed inset-x-0 top-0 z-30 border-b transition-opacity duration-200 lg:left-64',
                     collapsed ? 'opacity-100' : 'pointer-events-none opacity-0',
                 )}
             >
-                <p className="text-headline flex min-h-11 items-center justify-center px-4 text-center">
-                    {title}
-                </p>
+                <div className="relative flex min-h-11 items-center justify-center px-12">
+                    <p className="text-headline text-center">{title}</p>
+                    <div className="absolute right-1">
+                        <CreditButton />
+                    </div>
+                </div>
             </div>
 
             <header className="mx-auto flex w-full max-w-3xl items-end justify-between gap-4 px-4 pt-6 pb-3">
@@ -58,7 +63,10 @@ export default function PageHeader({
                         </p>
                     )}
                 </div>
-                {action}
+                <div className="flex shrink-0 items-center">
+                    {action}
+                    <CreditButton />
+                </div>
             </header>
             <div ref={sentinel} aria-hidden="true" className="h-px" />
         </>
