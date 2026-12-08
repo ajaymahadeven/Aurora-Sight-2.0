@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 
-import DevelopmentBanner from '@/components/banners/banner/Banner';
+import BetaNote from '@/components/shell/BetaNote';
 import Sidebar from '@/components/shell/Sidebar';
 import TabBar from '@/components/shell/TabBar';
 
@@ -19,7 +19,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
             </a>
             <Sidebar />
             <div className="pt-safe pl-safe pr-safe flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-64">
-                <DevelopmentBanner />
+                <BetaNote />
                 <main id="main" tabIndex={-1} className="flex-1 outline-none">
                     {children}
                 </main>
