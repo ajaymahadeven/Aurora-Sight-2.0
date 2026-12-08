@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
-import { LEVELS, getLevel } from './levels';
-import { ageInHours, isStale, parseApiDate } from './time';
+import { LEVELS, getLevel } from '@/lib/aurora/levels';
+import { ageInHours, isStale, parseApiDate } from '@/lib/aurora/time';
 
 describe('parseApiDate', () => {
     it('handles the API offset without a colon', () => {

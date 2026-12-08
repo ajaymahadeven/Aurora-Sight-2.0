@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 
 import { Info, MapPin } from 'lucide-react';
 
+import DesignSheetDemo from '@/app/design/SheetDemo';
 import PageHeader from '@/components/shell/PageHeader';
 import ThemeToggle from '@/components/theme-toggle/ThemeToggle';
 import { Badge } from '@/components/ui/badge';
@@ -15,8 +16,6 @@ import {
 } from '@/components/ui/card';
 import { ListRow, ListSection } from '@/components/ui/list';
 import { Skeleton } from '@/components/ui/skeleton';
-
-import DesignSheetDemo from './SheetDemo';
 
 /** Development-only gallery of every token and primitive. 404s in production. */
 export default function DesignPage() {

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { parseNetwork } from './stations';
+import { parseNetwork } from '@/lib/aurorawatch/stations';
 
 const fixture = (name: string) =>
     readFileSync(join(__dirname, '__fixtures__', name), 'utf-8');

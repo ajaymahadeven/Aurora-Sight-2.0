@@ -1,12 +1,11 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 
+import '@/app/globals.css';
 import AppShell from '@/components/shell/AppShell';
 import { siteConfig } from '@/data/site/site';
 import { Providers } from '@/providers/providers';
 import { SETTINGS_BOOT_SCRIPT } from '@/providers/settings-provider';
-
-import './globals.css';
 
 const inter = Inter({
     subsets: ['latin'],

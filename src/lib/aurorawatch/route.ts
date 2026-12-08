@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 
 import 'server-only';
 
-import { fetchXml } from './fetchXml';
+import { fetchXml } from '@/lib/aurorawatch/fetchXml';
 
 /** Builds a GET handler that proxies one upstream XML document as typed JSON. */
 export function proxyRoute<T>(

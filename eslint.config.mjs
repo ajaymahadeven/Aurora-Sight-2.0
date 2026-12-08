@@ -15,6 +15,19 @@ export default defineConfig([
             },
         },
         rules: {
+            // Always import through the @/ alias, never with ./ or ../
+            'no-restricted-imports': [
+                'error',
+                {
+                    patterns: [
+                        {
+                            group: ['./*', '../*'],
+                            message:
+                                'Use the @/ alias instead of a relative import.',
+                        },
+                    ],
+                },
+            ],
             '@typescript-eslint/no-unsafe-argument': 'warn',
             '@typescript-eslint/await-thenable': 'warn',
             '@typescript-eslint/no-explicit-any': 'warn',

@@ -7,7 +7,7 @@ import {
     parseCurrentStatus,
     parseSiteActivity,
     parseStatusDescriptions,
-} from './parsers';
+} from '@/lib/aurorawatch/parsers';
 
 const fixture = (name: string) =>
     readFileSync(join(__dirname, '__fixtures__', name), 'utf-8');
