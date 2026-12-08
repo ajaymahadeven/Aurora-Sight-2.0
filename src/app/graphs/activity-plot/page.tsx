@@ -28,17 +28,13 @@ export default function Page() {
         queryFn: siteActivity,
         refetchInterval: refreshInterval,
     });
-    console.log('Data:', siteActivityData);
 
     if (isPending) return <h1>Loading...</h1>;
 
     if (isError) return <h1>Error...</h1>;
 
-    const { updatedTime, graphData, lower_threshold } = siteActivityData[0];
+    const { updatedTime, graphData } = siteActivityData[0]!;
 
-    console.log('Threshold Data:', lower_threshold);
-
-    console.log('Type = Threshold Data:', typeof lower_threshold);
     const transformedGraphData = Object.values(graphData).map((item) => {
         return {
             color: item.color,
@@ -47,19 +43,13 @@ export default function Page() {
         };
     });
 
-    const firstDateTime: Date = transformedGraphData[0].datetime;
-    const lastDateTime: Date =
+    const firstDateTime: string = transformedGraphData[0].datetime;
+    const lastDateTime: string =
         transformedGraphData[transformedGraphData.length - 1].datetime;
-
-    console.log('First Value:', firstDateTime);
-
-    console.log('Last Value:', lastDateTime);
-
-    console.log('Transformed Graph Data:', transformedGraphData);
 
     return (
         <>
-            <div className="flex  w-80 flex-col items-center justify-center text-xs  font-light  md:w-full md:text-base">
+            <div className="flex w-80 flex-col items-center justify-center text-xs font-light md:w-full md:text-base">
                 <HeadBanner title={title} description={description} />
                 <span className="mt-2">
                     Last Updated :
@@ -70,11 +60,11 @@ export default function Page() {
                     {dayjs(lastDateTime).format('DD/MM/YYYY HH:mm')}
                 </span>
 
-                <div className=" mx-5 h-[500px] w-full">
+                <div className="mx-5 h-[500px] w-full">
                     <GenericResponsiveBar data={transformedGraphData} />
                 </div>
             </div>
-            <div className=" h-10 "></div>
+            <div className="h-10"></div>
             <Footer />
         </>
     );

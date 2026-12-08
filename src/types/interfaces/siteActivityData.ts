@@ -1,7 +1,7 @@
 export interface SiteActivityData {
     lower_threshold: ThresholdTypes[];
-    updatedTime: string[];
-    graphData: ActivityPlotGraphTypes;
+    updatedTime: string;
+    graphData: ActivityReading[];
 }
 
 export interface XMLActivity {
@@ -24,10 +24,13 @@ export interface ThresholdTypes {
     value: number;
 }
 
+// A type alias (not an interface) so it satisfies Nivo's `BarDatum` index signature.
+export type ActivityReading = {
+    color: string;
+    datetime: string;
+    value: number;
+};
+
 export interface ActivityPlotGraphTypes {
-    data: {
-        color: string;
-        datetime: string;
-        value: number;
-    }[];
+    data: ActivityReading[];
 }

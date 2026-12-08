@@ -35,7 +35,7 @@ const refreshInterval = 150000;
 const Header = () => {
     return (
         <>
-            <div className="sm:h-30   sm:w-30 flex h-24 w-24  items-center justify-center  rounded-full md:h-28 md:w-28 lg:h-32 lg:w-32">
+            <div className="flex h-24 w-24 items-center justify-center rounded-full sm:h-30 sm:w-30 md:h-28 md:w-28 lg:h-32 lg:w-32">
                 <Image
                     src="/aurora-sight.png"
                     alt="Aurora Sight 2.0 Logo"
@@ -50,7 +50,7 @@ const Header = () => {
 };
 
 const StatusCard = memo(({ data, refresh, dateUpdated }: StatusCardProps) => {
-    const { status_id, datetime } = data[0];
+    const { status_id, datetime } = data[0]!;
 
     const statusColor = getStatusColor(status_id);
 
@@ -59,9 +59,9 @@ const StatusCard = memo(({ data, refresh, dateUpdated }: StatusCardProps) => {
     const statusMeaning = getStatusMeaning(status_id);
 
     return (
-        <Card className="  relative mx-4 mt-3 overflow-y-scroll  md:w-96 ">
+        <Card className="relative mx-4 mt-3 overflow-y-scroll md:w-96">
             <CardHeader>
-                <CardTitle className=" text-1xl md:text-3xl">Status</CardTitle>
+                <CardTitle className="text-1xl md:text-3xl">Status</CardTitle>
                 <CardDescription className="text-gray-500 md:text-base">
                     {statusDescription}
                 </CardDescription>
@@ -70,13 +70,13 @@ const StatusCard = memo(({ data, refresh, dateUpdated }: StatusCardProps) => {
             <CardContent>
                 <div className="flex flex-col">
                     <div
-                        className={` flex h-14 items-center justify-center space-x-4 rounded-md border  p-4 text-white`}
+                        className={`flex h-14 items-center justify-center space-x-4 rounded-md border p-4 text-white`}
                         style={{ backgroundColor: statusColor }} // Forcefully added the style prop , as the dynamic class prop via Tailwind was not working.
                     >
                         <div className="flex-1 space-y-1"></div>
                     </div>
                 </div>
-                <div className="  flex w-full items-center justify-center  text-center">
+                <div className="flex w-full items-center justify-center text-center">
                     <p className="mt-2 text-sm text-gray-600 md:text-base">
                         {statusMeaning}
                     </p>
@@ -86,12 +86,12 @@ const StatusCard = memo(({ data, refresh, dateUpdated }: StatusCardProps) => {
                 <Button onClick={refresh} className="my-1">
                     Refresh
                 </Button>
-                <div className="flex flex-col items-center justify-center ">
-                    <p className="mt-2  text-xs text-gray-600 md:text-sm">
+                <div className="flex flex-col items-center justify-center">
+                    <p className="mt-2 text-xs text-gray-600 md:text-sm">
                         <span>API Last Updated:</span>{' '}
                         {getRelativeTime(new Date(datetime))}
                     </p>
-                    <p className="mt-2  text-xs text-gray-600 md:text-sm">
+                    <p className="mt-2 text-xs text-gray-600 md:text-sm">
                         <span>Last Refreshed:</span>{' '}
                         {getRelativeTime(dateUpdated)}
                     </p>
@@ -120,7 +120,7 @@ export default function Page() {
     }
 
     return (
-        <div className="flex  flex-col items-center  justify-center">
+        <div className="flex flex-col items-center justify-center">
             <Header />
             {isPending ? (
                 <SkeletonCard />

@@ -23,10 +23,8 @@ const heading = 'Status Description';
 const description = 'A detailed overview of the geomagnetic activity status ';
 
 const StatusTable = ({ data }: { data: StatusDescription[] | undefined }) => {
-    console.log('Status Description in the Table:', data);
-
     return (
-        <div className="container relative   top-14  mx-auto flex items-center justify-center  p-4">
+        <div className="relative top-14 container mx-auto flex items-center justify-center p-4">
             <Table>
                 <TableCaption>
                     The table below provides a detailed overview of the
@@ -40,11 +38,11 @@ const StatusTable = ({ data }: { data: StatusDescription[] | undefined }) => {
                         <TableHead className="w-[100px] text-right">
                             Color
                         </TableHead>
-                        <TableHead className=" w-28 text-start">
+                        <TableHead className="w-28 text-start">
                             Color-Code
                         </TableHead>
 
-                        <TableHead className=" text-start">
+                        <TableHead className="text-start">
                             Description
                         </TableHead>
                         <TableHead className="text-start">Meaning</TableHead>
@@ -55,7 +53,7 @@ const StatusTable = ({ data }: { data: StatusDescription[] | undefined }) => {
                         <TableRow key={status.color}>
                             <TableCell>
                                 <div
-                                    className=" h-6  w-20 rounded-full "
+                                    className="h-6 w-20 rounded-full"
                                     style={{
                                         backgroundColor: `${status.color}`,
                                     }}
@@ -89,7 +87,7 @@ export default function Page() {
 
     return (
         <>
-            <div className="flex  flex-col items-center justify-center ">
+            <div className="flex flex-col items-center justify-center">
                 <HeadBanner title={heading} description={description} />
                 {isError && (
                     <div className="flex flex-col items-center justify-center">
@@ -98,14 +96,14 @@ export default function Page() {
                 )}
 
                 {isPending ? (
-                    <div className="container relative   top-14  mx-auto flex items-center justify-center  p-4">
+                    <div className="relative top-14 container mx-auto flex items-center justify-center p-4">
                         <SkeletonTable />
                     </div>
                 ) : (
                     !isError && data && <StatusTable data={data} />
                 )}
             </div>
-            <div className=" h-10  md:h-20"></div> <Footer />
+            <div className="h-10 md:h-20"></div> <Footer />
         </>
     );
 }

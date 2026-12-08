@@ -19,7 +19,6 @@ export function getStatusMeaning(status_id: string) {
 export function getStatusColor(status_id: string) {
     const defaultColor = 'black';
     const status = statusInfo.find((status) => status.key === status_id);
-    console.log('Statusss:', status);
     const statusColor: string = status ? status.color : defaultColor;
 
     return statusColor;
