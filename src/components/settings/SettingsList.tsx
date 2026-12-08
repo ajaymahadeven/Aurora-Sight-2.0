@@ -2,6 +2,7 @@
 
 import { useId } from 'react';
 
+import InstallCard from '@/components/settings/InstallCard';
 import ThemeToggle from '@/components/theme-toggle/ThemeToggle';
 import { ListSection } from '@/components/ui/list';
 import { Switch } from '@/components/ui/switch';
@@ -71,6 +72,7 @@ export default function SettingsList() {
                     onChange={toggle('nightVision')}
                 />
             </ListSection>
+            <InstallCard />
         </>
     );
 }
