@@ -72,6 +72,17 @@ export default function AboutPage() {
 
                 <section className="flex flex-col gap-3 px-1">
                     <h2 className="text-footnote text-label-2 px-3 font-medium uppercase">
+                        Location and privacy
+                    </h2>
+                    {ABOUT.locationPrivacy.map((text) => (
+                        <p key={text} className="text-callout text-label-2">
+                            {text}
+                        </p>
+                    ))}
+                </section>
+
+                <section className="flex flex-col gap-3 px-1">
+                    <h2 className="text-footnote text-label-2 px-3 font-medium uppercase">
                         Credits
                     </h2>
                     <p className="text-callout text-label-2">

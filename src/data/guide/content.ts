@@ -109,6 +109,10 @@ export const FAQ: FaqItem[] = [
 export const ABOUT = {
     attribution:
         'Data from AuroraWatch UK, a service of the Space and Plasma Physics group at Lancaster University. This app is independent and is not affiliated with or endorsed by them.',
+    locationPrivacy: [
+        'The place you choose is stored only on your device. Darkness and moon times are calculated on your device too, so nothing is sent for those.',
+        'For the cloud forecast, your location is rounded to about 10 km and sent through our server to Open-Meteo, a weather service. We do not store it or link it to you. If you have not chosen a place, nothing is sent.',
+    ],
     // REVIEW: confirm this is the correct public address.
     auroraWatchUrl: 'https://aurorawatch.lancs.ac.uk/',
     sourceUrl: 'https://github.com/ajaymahadeven/Aurora-Sight-2.0',
