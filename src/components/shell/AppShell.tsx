@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 
 import BetaNote from '@/components/shell/BetaNote';
 import ConnectionBanner from '@/components/shell/ConnectionBanner';
+import PullToRefresh from '@/components/shell/PullToRefresh';
 import Sidebar from '@/components/shell/Sidebar';
 import TabBar from '@/components/shell/TabBar';
 
@@ -18,6 +19,7 @@ export default function AppShell({ children }: { children: ReactNode }) {
             >
                 Skip to content
             </a>
+            <PullToRefresh />
             <Sidebar />
             <div className="pt-safe pl-safe pr-safe flex min-h-dvh flex-col pb-[calc(4rem+env(safe-area-inset-bottom))] lg:pb-0 lg:pl-64">
                 <ConnectionBanner />
