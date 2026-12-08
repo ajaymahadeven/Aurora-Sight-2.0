@@ -4,7 +4,10 @@ import { WifiOff } from 'lucide-react';
 
 import { Button } from '@/components/ui/button';
 
-export const metadata = { title: 'Offline' };
+export const metadata = {
+    title: 'Offline',
+    robots: { index: false, follow: false },
+};
 
 /** Shown when a page that was never visited is opened without a connection. */
 export default function OfflinePage() {

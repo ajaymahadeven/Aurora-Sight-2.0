@@ -1,8 +1,15 @@
+import type { Metadata } from 'next';
+
 import { Info } from 'lucide-react';
 
 import SettingsList from '@/components/settings/SettingsList';
 import PageHeader from '@/components/shell/PageHeader';
 import { ListRow, ListSection } from '@/components/ui/list';
+
+export const metadata: Metadata = {
+    title: 'Settings',
+    robots: { index: false, follow: true },
+};
 
 export default function SettingsPage() {
     return (

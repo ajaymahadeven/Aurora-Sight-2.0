@@ -1,8 +1,29 @@
+import type { Metadata } from 'next';
+
+import JsonLd from '@/components/seo/JsonLd';
 import PageHeader from '@/components/shell/PageHeader';
 import { Badge } from '@/components/ui/badge';
 import { ListSection } from '@/components/ui/list';
 import { FAQ, GLOSSARY, HOW_TO_SEE } from '@/data/guide/content';
 import { LEVELS, STATUS_ORDER } from '@/lib/aurora/levels';
+import { pageMetadata } from '@/lib/seo/metadata';
+
+export const metadata: Metadata = pageMetadata({
+    title: 'How to see the northern lights in the UK',
+    description:
+        'A plain guide to seeing the aurora from the UK: what the alert levels mean, when and where to look, and answers to common questions.',
+    path: '/guide',
+});
+
+const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: FAQ.map((item) => ({
+        '@type': 'Question',
+        name: item.question,
+        acceptedAnswer: { '@type': 'Answer', text: item.answer },
+    })),
+};
 
 function Disclosure({
     title,
@@ -32,6 +53,7 @@ function Disclosure({
 export default function GuidePage() {
     return (
         <>
+            <JsonLd data={faqJsonLd} />
             <PageHeader
                 title="Guide"
                 subtitle="Understand the alerts and plan your night"
