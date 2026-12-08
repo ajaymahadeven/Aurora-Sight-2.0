@@ -22,7 +22,7 @@ export default function MobileNav() {
     const [open, setOpen] = useState(false);
 
     return (
-        <div className="mb-2  flex w-full flex-col items-start justify-start border-b  border-stone-950 p-1 focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden">
+        <div className="mb-2 flex w-full flex-col items-start justify-start border-b border-stone-950 p-1 focus-visible:bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0 md:hidden">
             <Sheet open={open} onOpenChange={setOpen}>
                 <SheetTrigger asChild>
                     <Button
@@ -58,7 +58,7 @@ export default function MobileNav() {
                                             href={item.href}
                                             onOpenChange={setOpen}
                                         >
-                                            <div className="flex  w-full flex-row  space-x-2">
+                                            <div className="flex w-full flex-row space-x-2">
                                                 <div>
                                                     {item.icon && item.icon}
                                                 </div>{' '}

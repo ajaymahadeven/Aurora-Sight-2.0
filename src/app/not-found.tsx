@@ -20,19 +20,15 @@ import { Button } from '@/components/ui/button';
 
 export default function NotFoundComponent() {
     return (
-        <div className="absolute flex h-dvh w-full flex-col items-center justify-center  ">
-            <div className="  space-y-2 text-center">
-                <SmileyXEyes
-                    size={90}
-                    className="inline-block  "
-                    weight="fill"
-                />
+        <div className="absolute flex h-dvh w-full flex-col items-center justify-center">
+            <div className="space-y-2 text-center">
+                <SmileyXEyes size={90} className="inline-block" weight="fill" />
 
                 <div className="space-y-2 text-center">
                     <h1 className="text-3xl font-bold tracking-tighter sm:text-5xl">
                         Not Found
                     </h1>
-                    <p className="mx-auto max-w-[600px] text-black dark:text-gray-400 md:text-xl/relaxed">
+                    <p className="mx-auto max-w-[600px] text-black md:text-xl/relaxed dark:text-gray-400">
                         The page you were looking for is gone, and no one knows
                         where it is.
                     </p>

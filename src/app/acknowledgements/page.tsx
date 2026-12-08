@@ -12,14 +12,14 @@ const Header = () => {
     return (
         <>
             <HeadBanner title={heading} description={description} />
-            <div className=" mt-4 flex  h-14 w-14 items-center justify-center  rounded-md bg-black sm:h-20 sm:w-20 md:h-28  md:w-28 ">
+            <div className="mt-4 flex h-14 w-14 items-center justify-center rounded-md bg-black sm:h-20 sm:w-20 md:h-28 md:w-28">
                 <Image
                     src="/aurora-watch-logo.png"
                     alt="Aurora Sight 2.0 Logo"
                     width={200}
                     height={200}
                     loading="lazy"
-                    className="rounded-full "
+                    className="rounded-full"
                 />
             </div>
         </>
@@ -74,10 +74,10 @@ export default function Page() {
         <>
             <div className="flex w-full flex-col items-center justify-center">
                 <Header />
-                <div className=" h-10  md:h-20"></div>
+                <div className="h-10 md:h-20"></div>
                 <Content />
             </div>
-            <div className=" h-10  md:h-20"></div>
+            <div className="h-10 md:h-20"></div>
             <Footer />
         </>
     );

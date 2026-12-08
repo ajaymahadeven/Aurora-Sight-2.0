@@ -18,12 +18,12 @@ export default function Page() {
         <>
             <div className="flex w-full flex-col items-center justify-center">
                 <HeadBanner title={heading} description={description} />
-                <div className=" h-10  md:h-20"></div>{' '}
+                <div className="h-10 md:h-20"></div>{' '}
                 {/*
             Just a spacer  rather than using margin-top or top */}
                 <Switcher switcherData={switcherNav} />
             </div>
-            <div className=" h-10  md:h-20"></div>
+            <div className="h-10 md:h-20"></div>
             <Footer />
         </>
     );

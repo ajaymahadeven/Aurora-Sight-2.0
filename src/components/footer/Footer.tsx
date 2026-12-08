@@ -7,10 +7,10 @@ const githubLink = 'https://github.com/thenameisajay';
 export default function Footer() {
     return (
         <div className="flex w-full flex-col items-center justify-center">
-            <footer className=" relative  bottom-0  mx-4  my-4  w-64 rounded-full border border-slate-500 p-3  text-center  text-black  hover:bg-slate-100  focus:bg-slate-100 sm:p-2  ">
-                <p className=" text-xs">
+            <footer className="relative bottom-0 mx-4 my-4 w-64 rounded-full border border-slate-500 p-3 text-center text-black hover:bg-slate-100 focus:bg-slate-100 sm:p-2">
+                <p className="text-xs">
                     <span className="text-base">&copy;</span>{' '}
-                    <span className="  font-semibold">
+                    <span className="font-semibold">
                         {' '}
                         {getLocalisedTime(new Date())}
                     </span>

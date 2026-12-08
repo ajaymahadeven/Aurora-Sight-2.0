@@ -18,11 +18,11 @@ This guide provides instructions for developers who want to replicate the proces
 
 Before you begin, ensure you have the following installed on your development machine:
 
--   Node.js (latest LTS version)
--   npm (Node Package Manager)
--   Git
--   Vercel CLI
--   A code editor (e.g., VS Code)
+- Node.js (latest LTS version)
+- npm (Node Package Manager)
+- Git
+- Vercel CLI
+- A code editor (e.g., VS Code)
 
 ## Project Setup
 
@@ -89,39 +89,39 @@ Go to your project settings on the Vercel dashboard and add the necessary enviro
 
 ### 1. Front-End Development
 
--   Use Next.js (React) for building the user interface.
--   Ensure the design is responsive and modern.
--   Use Tailwind for styling.
+- Use Next.js (React) for building the user interface.
+- Ensure the design is responsive and modern.
+- Use Tailwind for styling.
 
 ### 2. Back-End Development
 
--   Integrate with the Aurora Watch API to fetch aurora borealis activity data.
+- Integrate with the Aurora Watch API to fetch aurora borealis activity data.
 
 ### 3. Version Control
 
--   Use Git for version control.
--   Follow best practices for commit messages and branching strategies.
+- Use Git for version control.
+- Follow best practices for commit messages and branching strategies.
 
 ## Technologies Used
 
--   **Front-End:** Next.js (React), Tailwind CSS, TypeScript
--   **Back-End:** Node.js
--   **Deployment:** Vercel
--   **API Integration:** Aurora Watch API
+- **Front-End:** Next.js (React), Tailwind CSS, TypeScript
+- **Back-End:** Node.js
+- **Deployment:** Vercel
+- **API Integration:** Aurora Watch API
 
 ## Best Practices
 
--   **Code Quality:** Follow coding standards and best practices.
--   **Security:** Implement security best practices for both front-end and back-end.
--   **Performance:** Optimize the application for performance.
--   **Documentation:** Maintain clear and concise documentation.
+- **Code Quality:** Follow coding standards and best practices.
+- **Security:** Implement security best practices for both front-end and back-end.
+- **Performance:** Optimize the application for performance.
+- **Documentation:** Maintain clear and concise documentation.
 
 ## Resources
 
--   [Next.js Documentation](https://nextjs.org/docs)
--   [React Documentation](https://reactjs.org/docs/getting-started.html)
--   [Node.js Documentation](https://nodejs.org/en/docs/)
--   [Vercel Documentation](https://vercel.com/docs)
--   [Aurora Watch API Documentation](https://aurorawatch-api.lancs.ac.uk/)
+- [Next.js Documentation](https://nextjs.org/docs)
+- [React Documentation](https://reactjs.org/docs/getting-started.html)
+- [Node.js Documentation](https://nodejs.org/en/docs/)
+- [Vercel Documentation](https://vercel.com/docs)
+- [Aurora Watch API Documentation](https://aurorawatch-api.lancs.ac.uk/)
 
 By following this guide, you should be able to replicate the development and deployment process for a web application like Aurora Sight 2.0. Happy coding!

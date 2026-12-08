@@ -23,11 +23,11 @@ export function SkeletonTable() {
                     <TableHead className="w-[100px] text-right">
                         Color
                     </TableHead>
-                    <TableHead className=" w-28 text-start">
+                    <TableHead className="w-28 text-start">
                         Color-Code
                     </TableHead>
 
-                    <TableHead className=" text-start">Description</TableHead>
+                    <TableHead className="text-start">Description</TableHead>
                     <TableHead className="text-start">Meaning</TableHead>
                 </TableRow>
             </TableHeader>

@@ -10,23 +10,23 @@ We are in the process of migrating all MERN stack projects from Heroku to Vercel
 
 ### Projects Under Migration:
 
--   Aurora Sight 2.0
--   Puzzlo
--   Riddler
--   Pioneers in Computer Science
+- Aurora Sight 2.0
+- Puzzlo
+- Riddler
+- Pioneers in Computer Science
 
 ## Project Status
 
--   **Development Phase:** The project is currently under active development.
--   **Expected Completion:** June 2024
+- **Development Phase:** The project is currently under active development.
+- **Expected Completion:** June 2024
 
 ## Project Features
 
--   **To Be Determined:** Detailed features will be listed after the completion of the development phase.
+- **To Be Determined:** Detailed features will be listed after the completion of the development phase.
 
 ## Technologies Used
 
--   **To Be Determined:** Technologies will be listed after the completion of the development phase.
+- **To Be Determined:** Technologies will be listed after the completion of the development phase.
 
 ## License
 
