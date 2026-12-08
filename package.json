@@ -12,6 +12,7 @@
         "format": "prettier --write .",
         "check-types": "tsc --noEmit",
         "test": "vitest run",
+        "check-contrast": "node scripts/check-contrast.mjs",
         "checks": "run-p check-format lint check-types test",
         "prepare-commit": "npm run lint && npm run check-types && npm run check-format",
         "prepare": "husky"

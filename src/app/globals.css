@@ -5,50 +5,159 @@
 
 @utility container {
     margin-inline: auto;
-    padding-inline: 2rem;
-    @media (width >= --theme(--breakpoint-sm)) {
-        max-width: none;
+    padding-inline: 1rem;
+    width: 100%;
+    @media (width >= 48rem) {
+        padding-inline: 2rem;
     }
-    @media (width >= 1400px) {
-        max-width: 1400px;
+    @media (width >= 87.5rem) {
+        max-width: 87.5rem;
     }
 }
 
-@theme {
-    --color-border: hsl(var(--border));
-    --color-input: hsl(var(--input));
-    --color-ring: hsl(var(--ring));
-    --color-background: hsl(var(--background));
-    --color-foreground: hsl(var(--foreground));
+/*
+ * Design tokens, modelled on Apple's Human Interface Guidelines.
+ *
+ * Raw values live in :root / .dark as plain hex so they can be audited by
+ * scripts/check-contrast.mjs. `@theme inline` below exposes them to Tailwind.
+ * Text is never coloured with a status colour: statuses are fills and tints
+ * with dark text, because the yellow and amber fail contrast on white.
+ */
+:root {
+    color-scheme: light;
 
-    --color-primary: hsl(var(--primary));
-    --color-primary-foreground: hsl(var(--primary-foreground));
+    /* Surfaces */
+    --bg: #f2f2f7; /* page, behind grouped content */
+    --bg-elevated: #ffffff; /* cards, grouped rows */
+    --fill: #e5e5ea; /* subtle fills, hover, skeletons */
+    --fill-strong: #d1d1d6;
+    --separator: #c6c6c8;
 
-    --color-secondary: hsl(var(--secondary));
-    --color-secondary-foreground: hsl(var(--secondary-foreground));
+    /* Labels */
+    --label: #000000;
+    --label-2: #48484a;
+    --label-3: #636366;
 
-    --color-destructive: hsl(var(--destructive));
-    --color-destructive-foreground: hsl(var(--destructive-foreground));
+    /* Tint: the app accent (Apple blue) */
+    --tint: #0066cc; /* text, icons, links */
+    --tint-fill: #0066cc; /* filled buttons */
+    --on-tint: #ffffff;
 
-    --color-muted: hsl(var(--muted));
-    --color-muted-foreground: hsl(var(--muted-foreground));
+    --destructive-text: #d70015;
+    --destructive-fill: #d70015;
+    --on-destructive: #ffffff;
 
-    --color-accent: hsl(var(--accent));
-    --color-accent-foreground: hsl(var(--accent-foreground));
+    /* Aurora status levels, used as fills */
+    --status-green: #34c759;
+    --status-yellow: #ffcc00;
+    --status-amber: #ff9500;
+    --status-red: #ff3b30;
+    --on-status: #000000;
 
-    --color-popover: hsl(var(--popover));
-    --color-popover-foreground: hsl(var(--popover-foreground));
+    --radius: 0.75rem;
+}
 
-    --color-card: hsl(var(--card));
-    --color-card-foreground: hsl(var(--card-foreground));
+.dark {
+    color-scheme: dark;
 
-    --radius-lg: var(--radius);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-sm: calc(var(--radius) - 4px);
+    --bg: #000000;
+    --bg-elevated: #1c1c1e;
+    --fill: #2c2c2e;
+    --fill-strong: #3a3a3c;
+    --separator: #38383a;
+
+    --label: #ffffff;
+    --label-2: #a1a1a6;
+    --label-3: #98989d;
+
+    --tint: #0a84ff;
+    --tint-fill: #0a6edc;
+    --on-tint: #ffffff;
+
+    --destructive-text: #ff453a;
+    --destructive-fill: #d70015;
+    --on-destructive: #ffffff;
+
+    --status-green: #30d158;
+    --status-yellow: #ffd60a;
+    --status-amber: #ff9f0a;
+    --status-red: #ff453a;
+    --on-status: #000000;
+}
+
+@theme inline {
+    /* HIG semantic colours */
+    --color-label: var(--label);
+    --color-label-2: var(--label-2);
+    --color-label-3: var(--label-3);
+    --color-surface: var(--bg-elevated);
+    --color-fill: var(--fill);
+    --color-fill-strong: var(--fill-strong);
+    --color-separator: var(--separator);
+    --color-tint: var(--tint);
+    --color-tint-fill: var(--tint-fill);
+    --color-on-tint: var(--on-tint);
+
+    --color-status-green: var(--status-green);
+    --color-status-yellow: var(--status-yellow);
+    --color-status-amber: var(--status-amber);
+    --color-status-red: var(--status-red);
+    --color-on-status: var(--on-status);
+    --color-status-green-soft: color-mix(
+        in oklab,
+        var(--status-green) 18%,
+        var(--bg-elevated)
+    );
+    --color-status-yellow-soft: color-mix(
+        in oklab,
+        var(--status-yellow) 18%,
+        var(--bg-elevated)
+    );
+    --color-status-amber-soft: color-mix(
+        in oklab,
+        var(--status-amber) 18%,
+        var(--bg-elevated)
+    );
+    --color-status-red-soft: color-mix(
+        in oklab,
+        var(--status-red) 18%,
+        var(--bg-elevated)
+    );
+
+    /* shadcn names, mapped onto the semantic tokens above */
+    --color-background: var(--bg);
+    --color-foreground: var(--label);
+    --color-card: var(--bg-elevated);
+    --color-card-foreground: var(--label);
+    --color-popover: var(--bg-elevated);
+    --color-popover-foreground: var(--label);
+    --color-primary: var(--tint-fill);
+    --color-primary-foreground: var(--on-tint);
+    --color-secondary: var(--fill);
+    --color-secondary-foreground: var(--label);
+    --color-muted: var(--fill);
+    --color-muted-foreground: var(--label-2);
+    --color-accent: var(--fill);
+    --color-accent-foreground: var(--label);
+    --color-destructive: var(--destructive-fill);
+    --color-destructive-foreground: var(--on-destructive);
+    --color-border: var(--separator);
+    --color-input: var(--separator);
+    --color-ring: var(--tint);
+
+    /* Radii: 8pt grid, soft corners */
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.375rem;
+    --radius-2xl: 1.75rem;
 
     --animate-accordion-down: accordion-down 0.2s ease-out;
     --animate-accordion-up: accordion-up 0.2s ease-out;
+}
 
+@theme {
     @keyframes accordion-down {
         from {
             height: 0;
@@ -67,93 +176,17 @@
     }
 }
 
-/*
-  The default border color has changed to `currentcolor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
-
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
 @layer base {
     *,
     ::after,
     ::before,
     ::backdrop,
     ::file-selector-button {
-        border-color: var(--color-gray-200, currentcolor);
-    }
-}
-
-@layer base {
-    :root {
-        --background: 0 0% 100%;
-        --foreground: 222.2 84% 4.9%;
-
-        --card: 0 0% 100%;
-        --card-foreground: 222.2 84% 4.9%;
-
-        --popover: 0 0% 100%;
-        --popover-foreground: 222.2 84% 4.9%;
-
-        --primary: 222.2 47.4% 11.2%;
-        --primary-foreground: 210 40% 98%;
-
-        --secondary: 210 40% 96.1%;
-        --secondary-foreground: 222.2 47.4% 11.2%;
-
-        --muted: 210 40% 96.1%;
-        --muted-foreground: 215.4 16.3% 46.9%;
-
-        --accent: 210 40% 96.1%;
-        --accent-foreground: 222.2 47.4% 11.2%;
-
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 210 40% 98%;
-
-        --border: 214.3 31.8% 91.4%;
-        --input: 214.3 31.8% 91.4%;
-        --ring: 222.2 84% 4.9%;
-
-        --radius: 0.5rem;
+        border-color: var(--separator);
     }
 
-    .dark {
-        --background: 222.2 84% 4.9%;
-        --foreground: 210 40% 98%;
-
-        --card: 222.2 84% 4.9%;
-        --card-foreground: 210 40% 98%;
-
-        --popover: 222.2 84% 4.9%;
-        --popover-foreground: 210 40% 98%;
-
-        --primary: 210 40% 98%;
-        --primary-foreground: 222.2 47.4% 11.2%;
-
-        --secondary: 217.2 32.6% 17.5%;
-        --secondary-foreground: 210 40% 98%;
-
-        --muted: 217.2 32.6% 17.5%;
-        --muted-foreground: 215 20.2% 65.1%;
-
-        --accent: 217.2 32.6% 17.5%;
-        --accent-foreground: 210 40% 98%;
-
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 210 40% 98%;
-
-        --border: 217.2 32.6% 17.5%;
-        --input: 217.2 32.6% 17.5%;
-        --ring: 212.7 26.8% 83.9%;
-    }
-}
-
-@layer base {
-    * {
-        @apply border-border;
-    }
     body {
-        @apply bg-background text-foreground;
+        background-color: var(--bg);
+        color: var(--label);
     }
 }
