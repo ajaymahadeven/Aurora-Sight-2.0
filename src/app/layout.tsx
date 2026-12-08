@@ -1,9 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 
-import DevelopmentBanner from '@/components/banners/banner/Banner';
-import DesktopNav from '@/components/navbars/desktop/DesktopNav';
-import MobileNav from '@/components/navbars/mobile/MobileNav';
+import AppShell from '@/components/shell/AppShell';
 import { siteConfig } from '@/data/site/site';
 import { Providers } from '@/providers/providers';
 
@@ -60,10 +58,7 @@ export default function RootLayout({
         >
             <body>
                 <Providers>
-                    <DevelopmentBanner />
-                    <DesktopNav />
-                    <MobileNav />
-                    {children}
+                    <AppShell>{children}</AppShell>
                 </Providers>
             </body>
         </html>

@@ -1,48 +1,32 @@
 import {
-    ChartBar,
+    BookOpen,
+    ChartColumn,
     ChartLine,
-    ChartLineUp,
-    DotsThreeCircle,
-    HandsPraying,
+    ChartSpline,
+    CircleHelp,
+    Ellipsis,
+    HandHeart,
     House,
-    Info,
-    PresentationChart,
-    Question,
+    MapPin,
     Signpost,
-} from '@phosphor-icons/react';
+} from 'lucide-react';
 
 import type { MainNavItem } from '@/types/interfaces/nav';
 
 interface navConfig {
     mainNav: MainNavItem[];
-    // mobileNav: SidebarNavItem[];
     moreNav: MainNavItem[];
     graphLinks: MainNavItem[];
 }
 
 export const navConfig: navConfig = {
+    // Primary destinations: bottom tab bar on phones, sidebar on large screens
     mainNav: [
-        {
-            icon: <House size={20} />,
-            title: 'Home',
-            href: '/',
-        },
-        {
-            icon: <Info size={20} />,
-            title: 'Status Description',
-            href: '/status-description',
-        },
-        {
-            icon: <PresentationChart size={20} />,
-            title: 'Graphs',
-            href: '/graphs', // More graphs (Activity-plot, ...) will be added here
-        },
-
-        {
-            icon: <DotsThreeCircle size={20} />,
-            title: 'More',
-            href: '/more', // This is where the API status , Acknowledgments etc ... will be
-        },
+        { icon: <House />, title: 'Now', href: '/' },
+        { icon: <ChartLine />, title: 'Activity', href: '/graphs' },
+        { icon: <MapPin />, title: 'Sites', href: '/sites' },
+        { icon: <BookOpen />, title: 'Learn', href: '/status-description' },
+        { icon: <Ellipsis />, title: 'More', href: '/more' },
     ],
     moreNav: [
         {
@@ -53,23 +37,23 @@ export const navConfig: navConfig = {
         {
             title: 'Acknowledgements',
             href: '/acknowledgements',
-            icon: <HandsPraying size={50} />,
+            icon: <HandHeart size={50} />,
         },
         {
             title: "FAQ's",
             href: '/under-construction',
-            icon: <Question size={50} />,
+            icon: <CircleHelp size={50} />,
         },
     ],
     graphLinks: [
         {
             title: 'Activity Plot',
-            icon: <ChartBar size={50} />,
+            icon: <ChartColumn size={50} />,
             href: '/graphs/activity-plot',
         },
         {
             title: 'Magnetogram',
-            icon: <ChartLineUp size={50} />,
+            icon: <ChartSpline size={50} />,
             href: '/under-construction',
         },
         {
