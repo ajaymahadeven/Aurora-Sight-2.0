@@ -29,7 +29,6 @@ export const metadata: Metadata = {
         ],
         apple: '/favicons/apple-touch-icon.png',
     },
-    manifest: '/favicons/site.webmanifest',
     appleWebApp: { capable: true, title: siteConfig.title },
 };
 
