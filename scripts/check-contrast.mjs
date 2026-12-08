@@ -24,6 +24,7 @@ function block(selector) {
 
 const light = block(':root');
 const dark = { ...light, ...block('.dark') };
+const night = { ...dark, ...block('.night') };
 
 const channel = (v) => {
     const c = v / 255;

@@ -85,6 +85,36 @@
     --on-status: #000000;
 }
 
+.night {
+    color-scheme: dark;
+
+    /* Red-only palette: keeps eyes dark-adapted. Status is told by words and
+       icons, as the hues are all red. */
+    --bg: #000000;
+    --bg-elevated: #140303;
+    --fill: #220606;
+    --fill-strong: #3a0c0c;
+    --separator: #4a1010;
+
+    --label: #ff6b5e;
+    --label-2: #e0594d;
+    --label-3: #cf5045;
+
+    --tint: #ff8a7a;
+    --tint-fill: #9e1b12;
+    --on-tint: #ffe3df;
+
+    --destructive-text: #ff8a7a;
+    --destructive-fill: #8f1810;
+    --on-destructive: #ffe3df;
+
+    --status-green: #3a0b0b;
+    --status-yellow: #6e1a12;
+    --status-amber: #8f2216;
+    --status-red: #b01e12;
+    --on-status: #ffd9d3;
+}
+
 @theme inline {
     /* HIG semantic colours */
     --color-label: var(--label);
@@ -222,6 +252,10 @@
     ::backdrop,
     ::file-selector-button {
         border-color: var(--separator);
+    }
+
+    html.large-text {
+        font-size: 118.75%;
     }
 
     html {

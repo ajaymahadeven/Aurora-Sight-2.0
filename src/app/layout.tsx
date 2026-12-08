@@ -4,6 +4,7 @@ import { Inter } from 'next/font/google';
 import AppShell from '@/components/shell/AppShell';
 import { siteConfig } from '@/data/site/site';
 import { Providers } from '@/providers/providers';
+import { SETTINGS_BOOT_SCRIPT } from '@/providers/settings-provider';
 
 import './globals.css';
 
@@ -56,6 +57,11 @@ export default function RootLayout({
             className={inter.variable}
             suppressHydrationWarning={true}
         >
+            <head>
+                <script
+                    dangerouslySetInnerHTML={{ __html: SETTINGS_BOOT_SCRIPT }}
+                />
+            </head>
             <body>
                 <Providers>
                     <AppShell>{children}</AppShell>
