@@ -13,6 +13,7 @@ const badgeVariants = cva(
                 secondary: 'bg-secondary text-secondary-foreground',
                 destructive: 'bg-destructive text-destructive-foreground',
                 outline: 'border text-foreground',
+                tinted: 'bg-tint/15 text-tint',
                 // Aurora status levels: solid fill with dark text
                 green: 'bg-status-green text-on-status',
                 yellow: 'bg-status-yellow text-on-status',

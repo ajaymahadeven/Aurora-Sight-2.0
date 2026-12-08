@@ -41,11 +41,20 @@ interface ListRowProps {
     icon?: React.ReactNode;
     /** When set the row is a link and shows a disclosure chevron. */
     href?: string;
+    /** When set the row is a button (for opening a sheet) with a chevron. */
+    onClick?: () => void;
     className?: string;
 }
 
 /** A single row: leading icon, title, trailing detail and an optional chevron. */
-function ListRow({ title, detail, icon, href, className }: ListRowProps) {
+function ListRow({
+    title,
+    detail,
+    icon,
+    href,
+    onClick,
+    className,
+}: ListRowProps) {
     const content = (
         <>
             {icon && (
@@ -59,7 +68,7 @@ function ListRow({ title, detail, icon, href, className }: ListRowProps) {
                     {detail}
                 </span>
             )}
-            {href && (
+            {(href ?? onClick) && (
                 <ChevronRight
                     aria-hidden="true"
                     className="text-label-3 size-5 shrink-0"
@@ -72,7 +81,19 @@ function ListRow({ title, detail, icon, href, className }: ListRowProps) {
 
     return (
         <li>
-            {href ? (
+            {onClick ? (
+                <button
+                    type="button"
+                    onClick={onClick}
+                    className={cn(
+                        base,
+                        'hover:bg-fill press w-full text-left',
+                        className,
+                    )}
+                >
+                    {content}
+                </button>
+            ) : href ? (
                 <Link
                     href={href}
                     className={cn(base, 'hover:bg-fill press', className)}
