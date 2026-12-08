@@ -8,6 +8,7 @@ import LoadError from '@/components/aurora/LoadError';
 import RegionList from '@/components/aurora/RegionList';
 import VerdictCard from '@/components/aurora/VerdictCard';
 import PageHeader from '@/components/shell/PageHeader';
+import ConditionsCard from '@/components/sky/ConditionsCard';
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useActivity, useStatus } from '@/hooks/useAurora';
@@ -70,6 +71,7 @@ export default function TonightPage() {
                             stale={isStale(status.data.datetime)}
                         />
                         <FreshnessNote updated={status.data.datetime} />
+                        <ConditionsCard />
                         <RegionList level={level} />
                         {activity.data && (
                             <ActivityStrip
