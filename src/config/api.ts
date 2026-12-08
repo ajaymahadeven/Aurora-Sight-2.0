@@ -26,8 +26,14 @@ export const AURORAWATCH = {
     stackplotList: `${HOST}/0.3.0/stackplot-list.xml`,
 } as const;
 
+/** Open-Meteo: free, key-less weather forecasts. Used for cloud cover only. */
+export const WEATHER = {
+    forecast: 'https://api.open-meteo.com/v1/forecast',
+} as const;
+
 /** Seconds the proxy may serve a cached upstream response. */
 export const REVALIDATE = {
     live: 120, // upstream refreshes roughly every 3 minutes
     static: 60 * 60 * 24, // 0.3.0 data has not changed since 2017
+    weather: 60 * 30, // forecasts change slowly
 } as const;
