@@ -18,6 +18,11 @@ export const AURORAWATCH = {
     allSiteStatus: `${HOST}/0.2/status/all-site-status.xml`,
     statusDescriptions: `${HOST}/0.3.0/status-descriptions.xml`,
     projectList: `${HOST}/0.3.0/project-list.xml`,
+    projects: {
+        awn: `${HOST}/0.3.0/project/awn.xml`,
+        bgsSchools: `${HOST}/0.3.0/project/bgs_sch.xml`,
+        samnet: `${HOST}/0.3.0/project/samnet.xml`,
+    },
     stackplotList: `${HOST}/0.3.0/stackplot-list.xml`,
 } as const;
 
