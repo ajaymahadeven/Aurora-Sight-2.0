@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 
 import DevelopmentBanner from '@/components/banners/banner/Banner';
@@ -23,6 +23,28 @@ export const metadata: Metadata = {
     keywords: siteConfig.keywords,
 
     creator: siteConfig.creator,
+
+    icons: {
+        icon: [
+            { url: '/favicons/favicon-32x32.png', sizes: '32x32' },
+            { url: '/favicons/favicon-16x16.png', sizes: '16x16' },
+        ],
+        apple: '/favicons/apple-touch-icon.png',
+    },
+    manifest: '/favicons/site.webmanifest',
+    appleWebApp: { capable: true, title: siteConfig.title },
+};
+
+export const viewport: Viewport = {
+    width: 'device-width',
+    initialScale: 1,
+    // Draw under the notch and home indicator; content pads with safe-area insets
+    viewportFit: 'cover',
+    colorScheme: 'light dark',
+    themeColor: [
+        { media: '(prefers-color-scheme: light)', color: '#f2f2f7' },
+        { media: '(prefers-color-scheme: dark)', color: '#000000' },
+    ],
 };
 
 export default function RootLayout({
@@ -36,20 +58,6 @@ export default function RootLayout({
             className={inter.variable}
             suppressHydrationWarning={true}
         >
-            <head>
-                <link
-                    rel="icon"
-                    href="/icon?<generated>"
-                    type="image/<generated>"
-                    sizes="<generated>"
-                />
-                <link
-                    rel="apple-touch-icon"
-                    href="/apple-icon?<generated>"
-                    type="image/<generated>"
-                    sizes="<generated>"
-                />
-            </head>
             <body>
                 <Providers>
                     <DevelopmentBanner />
