@@ -1,8 +1,6 @@
-import { Info } from 'lucide-react';
-
 import PageHeader from '@/components/shell/PageHeader';
 import { Badge } from '@/components/ui/badge';
-import { ListRow, ListSection } from '@/components/ui/list';
+import { ListSection } from '@/components/ui/list';
 import { FAQ, GLOSSARY, HOW_TO_SEE } from '@/data/guide/content';
 import { LEVELS, STATUS_ORDER } from '@/lib/aurora/levels';
 
@@ -115,14 +113,6 @@ export default function GuidePage() {
                         ))}
                     </div>
                 </section>
-
-                <ListSection>
-                    <ListRow
-                        icon={<Info className="size-5" />}
-                        title="About and settings"
-                        href="/guide/about"
-                    />
-                </ListSection>
             </div>
         </>
     );

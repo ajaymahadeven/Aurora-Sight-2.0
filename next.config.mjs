@@ -23,12 +23,12 @@ const nextConfig = {
             { source: '/more', destination: '/guide', permanent: true },
             {
                 source: '/acknowledgements',
-                destination: '/guide/about',
+                destination: '/about',
                 permanent: true,
             },
             {
                 source: '/api-status',
-                destination: '/guide/about',
+                destination: '/about',
                 permanent: true,
             },
         ];

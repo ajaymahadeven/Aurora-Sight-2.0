@@ -1,14 +1,13 @@
 'use client';
 
-import Link from 'next/link';
-
 import { ExternalLink } from 'lucide-react';
 
 import { STATUS_STYLES } from '@/components/aurora/status-styles';
-import SettingsList from '@/components/settings/SettingsList';
+import AuthorLinks from '@/components/credit/AuthorLinks';
 import PageHeader from '@/components/shell/PageHeader';
 import { ListRow, ListSection } from '@/components/ui/list';
 import { ABOUT } from '@/data/guide/content';
+import { author } from '@/data/site/author';
 import { LIVE_STATION } from '@/data/site/station';
 import { useStatus } from '@/hooks/useAurora';
 import { isStale, timeAgo } from '@/lib/aurora/time';
@@ -51,10 +50,11 @@ function DataFooter() {
 export default function AboutPage() {
     return (
         <>
-            <PageHeader title="About" subtitle="Settings and data sources" />
+            <PageHeader
+                title="About"
+                subtitle="Where the data comes from, and who made this"
+            />
             <div className="mx-auto flex max-w-3xl flex-col gap-8 px-4 pb-8">
-                <SettingsList />
-
                 <ListSection header="Data" footer={<DataFooter />}>
                     <DataHealth />
                     <ListRow
@@ -62,6 +62,13 @@ export default function AboutPage() {
                         detail={`${LIVE_STATION.name}, ${LIVE_STATION.area}`}
                     />
                 </ListSection>
+
+                <section className="flex flex-col gap-1.5">
+                    <h2 className="text-footnote text-label-2 px-4 font-medium uppercase">
+                        Built by {author.name}
+                    </h2>
+                    <AuthorLinks />
+                </section>
 
                 <section className="flex flex-col gap-3 px-1">
                     <h2 className="text-footnote text-label-2 px-3 font-medium uppercase">
@@ -95,12 +102,6 @@ export default function AboutPage() {
                                 aria-hidden="true"
                             />
                         </a>
-                        <Link
-                            href="/guide"
-                            className="text-tint text-body flex min-h-11 items-center font-medium"
-                        >
-                            Back to the guide
-                        </Link>
                     </div>
                 </section>
             </div>

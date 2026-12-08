@@ -13,7 +13,7 @@ This is a ground-up redesign of the original MERN-stack Aurora Sight.
 | **Stations** | The magnetometer networks behind the data                                                                  |
 | **Guide**    | What the colours mean, how to see the aurora, a glossary and FAQ, plus settings and credits                |
 
-Settings include light/dark/system appearance, larger text and a red night-vision palette.
+Night vision is a dim red palette that keeps your eyes adjusted to the dark.
 
 ## Data
 

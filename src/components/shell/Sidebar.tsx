@@ -51,6 +51,29 @@ export default function Sidebar() {
                 </ul>
             </nav>
 
+            <ul className="flex flex-col gap-1">
+                {navConfig.secondaryNav.map((item) => {
+                    const active = isActive(item.href);
+                    return (
+                        <li key={item.href}>
+                            <Link
+                                href={item.href}
+                                aria-current={active ? 'page' : undefined}
+                                className={cn(
+                                    'press text-body flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium [&_svg]:size-5',
+                                    active
+                                        ? 'bg-tint/15 text-tint'
+                                        : 'text-label hover:bg-fill',
+                                )}
+                            >
+                                {item.icon}
+                                {item.title}
+                            </Link>
+                        </li>
+                    );
+                })}
+            </ul>
+
             <div className="flex flex-col gap-2">
                 <p className="text-footnote text-label-2 px-1 font-medium uppercase">
                     Appearance
