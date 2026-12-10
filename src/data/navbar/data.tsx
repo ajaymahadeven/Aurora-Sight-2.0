@@ -1,81 +1,26 @@
 import {
-    ChartBar,
+    BookOpen,
     ChartLine,
-    ChartLineUp,
-    DotsThreeCircle,
-    HandsPraying,
-    House,
     Info,
-    PresentationChart,
-    Question,
-    Signpost,
-} from '@phosphor-icons/react';
+    MapPin,
+    Moon,
+    Settings,
+} from 'lucide-react';
 
 import type { MainNavItem } from '@/types/interfaces/nav';
 
-interface navConfig {
+export const navConfig: {
     mainNav: MainNavItem[];
-    // mobileNav: SidebarNavItem[];
-    moreNav: MainNavItem[];
-    graphLinks: MainNavItem[];
-}
-
-export const navConfig: navConfig = {
+    secondaryNav: MainNavItem[];
+} = {
+    // Primary destinations: bottom tab bar on phones, sidebar on large screens
     mainNav: [
-        {
-            icon: <House size={20} />,
-            title: 'Home',
-            href: '/',
-        },
-        {
-            icon: <Info size={20} />,
-            title: 'Status Description',
-            href: '/status-description',
-        },
-        {
-            icon: <PresentationChart size={20} />,
-            title: 'Graphs',
-            href: '/graphs', // More graphs (Activity-plot, ...) will be added here
-        },
-
-        {
-            icon: <DotsThreeCircle size={20} />,
-            title: 'More',
-            href: '/more', // This is where the API status , Acknowledgments etc ... will be
-        },
+        { icon: <Moon />, title: 'Tonight', href: '/' },
+        { icon: <ChartLine />, title: 'Activity', href: '/activity' },
+        { icon: <MapPin />, title: 'Stations', href: '/stations' },
+        { icon: <BookOpen />, title: 'Guide', href: '/guide' },
+        { icon: <Settings />, title: 'Settings', href: '/settings' },
     ],
-    moreNav: [
-        {
-            title: 'API Status',
-            href: '/api-status',
-            icon: <Signpost size={50} />,
-        },
-        {
-            title: 'Acknowledgements',
-            href: '/acknowledgements',
-            icon: <HandsPraying size={50} />,
-        },
-        {
-            title: "FAQ's",
-            href: '/under-construction',
-            icon: <Question size={50} />,
-        },
-    ],
-    graphLinks: [
-        {
-            title: 'Activity Plot',
-            icon: <ChartBar size={50} />,
-            href: '/graphs/activity-plot',
-        },
-        {
-            title: 'Magnetogram',
-            icon: <ChartLineUp size={50} />,
-            href: '/under-construction',
-        },
-        {
-            title: 'Stackplot',
-            icon: <ChartLine size={50} />,
-            href: '/under-construction',
-        },
-    ],
+    // Also in the sidebar, and reachable from Settings on phones
+    secondaryNav: [{ icon: <Info />, title: 'About', href: '/about' }],
 };

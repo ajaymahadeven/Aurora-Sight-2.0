@@ -1,143 +1,90 @@
 'use client';
 
-import { memo, useState } from 'react';
+import { RefreshCw } from 'lucide-react';
 
-import Image from 'next/image';
-
-import { useQuery } from '@tanstack/react-query';
-
-import { currentStatus } from '@/api/currentStatus/currentStatus';
-import HeadBanner from '@/components/banners/head-banner/HeadBanner';
-import ErrorCard from '@/components/errors/ErrorCard';
-import Footer from '@/components/footer/Footer';
-import SkeletonCard from '@/components/skeletons/SkeletonCard';
+import ActivityStrip from '@/components/aurora/ActivityStrip';
+import FreshnessNote from '@/components/aurora/FreshnessNote';
+import LoadError from '@/components/aurora/LoadError';
+import RegionList from '@/components/aurora/RegionList';
+import ShareButton from '@/components/aurora/ShareButton';
+import VerdictCard from '@/components/aurora/VerdictCard';
+import PageHeader from '@/components/shell/PageHeader';
+import ConditionsCard from '@/components/sky/ConditionsCard';
 import { Button } from '@/components/ui/button';
-import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardFooter,
-    CardHeader,
-    CardTitle,
-} from '@/components/ui/card';
-import type { StatusCardProps } from '@/types/interfaces/cardProps';
-import { getRelativeTime } from '@/utils/helpers/getRelativeTime';
-import {
-    getStatusColor,
-    getStatusDescription,
-    getStatusMeaning,
-} from '@/utils/helpers/getStatusInfo';
+import { Skeleton } from '@/components/ui/skeleton';
+import { useActivity, useStatus } from '@/hooks/useAurora';
+import { getLevel } from '@/lib/aurora/levels';
+import { isStale } from '@/lib/aurora/time';
 
-const heading = 'Aurora Sight 2.0';
-const description = 'See the aurora borealis from the UK 🇬🇧';
-const refreshInterval = 150000;
-
-const Header = () => {
+function TonightSkeleton() {
     return (
-        <>
-            <div className="sm:h-30   sm:w-30 flex h-24 w-24  items-center justify-center  rounded-full md:h-28 md:w-28 lg:h-32 lg:w-32">
-                <Image
-                    src="/aurora-sight.png"
-                    alt="Aurora Sight 2.0 Logo"
-                    width={200}
-                    height={200}
-                    loading="lazy"
-                />
-            </div>
-            <HeadBanner title={heading} description={description} />
-        </>
+        <div
+            aria-busy="true"
+            aria-label="Loading"
+            className="flex flex-col gap-6"
+        >
+            <Skeleton className="h-64 rounded-2xl" />
+            <Skeleton className="h-52 rounded-xl" />
+        </div>
     );
-};
+}
 
-const StatusCard = memo(({ data, refresh, dateUpdated }: StatusCardProps) => {
-    const { status_id, datetime } = data[0];
+export default function TonightPage() {
+    const status = useStatus();
+    const activity = useActivity();
 
-    const statusColor = getStatusColor(status_id);
+    const level = status.data ? getLevel(status.data.status_id) : undefined;
+    const refreshing = status.isFetching || activity.isFetching;
 
-    const statusDescription = getStatusDescription(status_id);
-
-    const statusMeaning = getStatusMeaning(status_id);
-
-    return (
-        <Card className="  relative mx-4 mt-3 overflow-y-scroll  md:w-96 ">
-            <CardHeader>
-                <CardTitle className=" text-1xl md:text-3xl">Status</CardTitle>
-                <CardDescription className="text-gray-500 md:text-base">
-                    {statusDescription}
-                </CardDescription>
-            </CardHeader>
-
-            <CardContent>
-                <div className="flex flex-col">
-                    <div
-                        className={` flex h-14 items-center justify-center space-x-4 rounded-md border  p-4 text-white`}
-                        style={{ backgroundColor: statusColor }} // Forcefully added the style prop , as the dynamic class prop via Tailwind was not working.
-                    >
-                        <div className="flex-1 space-y-1"></div>
-                    </div>
-                </div>
-                <div className="  flex w-full items-center justify-center  text-center">
-                    <p className="mt-2 text-sm text-gray-600 md:text-base">
-                        {statusMeaning}
-                    </p>
-                </div>
-            </CardContent>
-            <CardFooter className="flex w-full flex-col">
-                <Button onClick={refresh} className="my-1">
-                    Refresh
-                </Button>
-                <div className="flex flex-col items-center justify-center ">
-                    <p className="mt-2  text-xs text-gray-600 md:text-sm">
-                        <span>API Last Updated:</span>{' '}
-                        {getRelativeTime(new Date(datetime))}
-                    </p>
-                    <p className="mt-2  text-xs text-gray-600 md:text-sm">
-                        <span>Last Refreshed:</span>{' '}
-                        {getRelativeTime(dateUpdated)}
-                    </p>
-                </div>
-            </CardFooter>
-        </Card>
-    );
-});
-
-StatusCard.displayName = 'StatusCard';
-
-export default function Page() {
-    const { data, isPending, isError, refetch } = useQuery({
-        queryKey: ['liveStatus'],
-        queryFn: currentStatus,
-        refetchInterval: refreshInterval, // The status is updated every 2.5 minutes , The actual api itself updates every 3 minutes.
-        refetchOnReconnect: true,
-        refetchOnWindowFocus: true,
-    });
-
-    const [dateUpdated, setDateUpdated] = useState<Date>(new Date());
-
-    function handleRefresh() {
-        setDateUpdated(new Date());
-        void refetch();
+    function refresh() {
+        void status.refetch();
+        void activity.refetch();
     }
 
     return (
-        <div className="flex  flex-col items-center  justify-center">
-            <Header />
-            {isPending ? (
-                <SkeletonCard />
-            ) : (
-                !isError &&
-                data && (
-                    <StatusCard
-                        data={data}
-                        refresh={handleRefresh}
-                        dateUpdated={dateUpdated}
-                    />
-                )
-            )}
-            {isError && (
-                <ErrorCard refresh={handleRefresh} dateUpdated={dateUpdated} />
-            )}
-            <Footer />
-        </div>
+        <>
+            <PageHeader
+                title="Tonight"
+                subtitle="Can you see the aurora from the UK?"
+                action={
+                    <Button
+                        variant="ghost"
+                        size="icon"
+                        onClick={refresh}
+                        aria-label="Refresh"
+                    >
+                        <RefreshCw
+                            className={refreshing ? 'animate-spin' : ''}
+                        />
+                    </Button>
+                }
+            />
+
+            <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 pb-8">
+                {status.isPending ? (
+                    <TonightSkeleton />
+                ) : status.isError && !status.data ? (
+                    <LoadError onRetry={refresh} what="tonight's status" />
+                ) : level && status.data ? (
+                    <>
+                        <VerdictCard
+                            level={level}
+                            stale={isStale(status.data.datetime)}
+                        />
+                        <FreshnessNote updated={status.data.datetime} />
+                        <ShareButton level={level} />
+                        <ConditionsCard />
+                        <RegionList level={level} />
+                        {activity.data && (
+                            <ActivityStrip
+                                readings={activity.data.graphData.slice(-24)}
+                            />
+                        )}
+                    </>
+                ) : (
+                    <LoadError onRetry={refresh} what="tonight's status" />
+                )}
+            </div>
+        </>
     );
 }

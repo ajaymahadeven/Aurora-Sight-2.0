@@ -1,76 +1,394 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import 'tw-animate-css';
 
-@layer base {
-    :root {
-        --background: 0 0% 100%;
-        --foreground: 222.2 84% 4.9%;
+@custom-variant dark (&:is(.dark *));
 
-        --card: 0 0% 100%;
-        --card-foreground: 222.2 84% 4.9%;
-
-        --popover: 0 0% 100%;
-        --popover-foreground: 222.2 84% 4.9%;
-
-        --primary: 222.2 47.4% 11.2%;
-        --primary-foreground: 210 40% 98%;
-
-        --secondary: 210 40% 96.1%;
-        --secondary-foreground: 222.2 47.4% 11.2%;
-
-        --muted: 210 40% 96.1%;
-        --muted-foreground: 215.4 16.3% 46.9%;
-
-        --accent: 210 40% 96.1%;
-        --accent-foreground: 222.2 47.4% 11.2%;
-
-        --destructive: 0 84.2% 60.2%;
-        --destructive-foreground: 210 40% 98%;
-
-        --border: 214.3 31.8% 91.4%;
-        --input: 214.3 31.8% 91.4%;
-        --ring: 222.2 84% 4.9%;
-
-        --radius: 0.5rem;
+@utility container {
+    margin-inline: auto;
+    padding-inline: 1rem;
+    width: 100%;
+    @media (width >= 48rem) {
+        padding-inline: 2rem;
     }
+    @media (width >= 87.5rem) {
+        max-width: 87.5rem;
+    }
+}
 
-    .dark {
-        --background: 222.2 84% 4.9%;
-        --foreground: 210 40% 98%;
+/*
+ * Design tokens, modelled on Apple's Human Interface Guidelines.
+ *
+ * Raw values live in :root / .dark as plain hex so they can be audited by
+ * scripts/check-contrast.mjs. `@theme inline` below exposes them to Tailwind.
+ * Text is never coloured with a status colour: statuses are fills and tints
+ * with dark text, because the yellow and amber fail contrast on white.
+ */
+:root {
+    color-scheme: light;
 
-        --card: 222.2 84% 4.9%;
-        --card-foreground: 210 40% 98%;
+    /* Surfaces */
+    --bg: #f2f2f7; /* page, behind grouped content */
+    --bg-elevated: #ffffff; /* cards, grouped rows */
+    --fill: #e5e5ea; /* subtle fills, hover, skeletons */
+    --fill-strong: #d1d1d6;
+    --separator: #c6c6c8;
 
-        --popover: 222.2 84% 4.9%;
-        --popover-foreground: 210 40% 98%;
+    /* Labels */
+    --label: #000000;
+    --label-2: #48484a;
+    --label-3: #636366;
 
-        --primary: 210 40% 98%;
-        --primary-foreground: 222.2 47.4% 11.2%;
+    /* Tint: the app accent (Apple blue) */
+    --tint: #0066cc; /* text, icons, links */
+    --tint-fill: #0066cc; /* filled buttons */
+    --on-tint: #ffffff;
 
-        --secondary: 217.2 32.6% 17.5%;
-        --secondary-foreground: 210 40% 98%;
+    --destructive-text: #d70015;
+    --destructive-fill: #d70015;
+    --on-destructive: #ffffff;
 
-        --muted: 217.2 32.6% 17.5%;
-        --muted-foreground: 215 20.2% 65.1%;
+    /* Aurora status levels, used as fills */
+    --status-green: #34c759;
+    --status-yellow: #ffcc00;
+    --status-amber: #ff9500;
+    --status-red: #ff3b30;
+    --on-status: #000000;
 
-        --accent: 217.2 32.6% 17.5%;
-        --accent-foreground: 210 40% 98%;
+    --radius: 0.75rem;
+}
 
-        --destructive: 0 62.8% 30.6%;
-        --destructive-foreground: 210 40% 98%;
+.dark {
+    color-scheme: dark;
 
-        --border: 217.2 32.6% 17.5%;
-        --input: 217.2 32.6% 17.5%;
-        --ring: 212.7 26.8% 83.9%;
+    --bg: #000000;
+    --bg-elevated: #1c1c1e;
+    --fill: #2c2c2e;
+    --fill-strong: #3a3a3c;
+    --separator: #38383a;
+
+    --label: #ffffff;
+    --label-2: #a1a1a6;
+    --label-3: #98989d;
+
+    --tint: #0a84ff;
+    --tint-fill: #0a6edc;
+    --on-tint: #ffffff;
+
+    --destructive-text: #ff453a;
+    --destructive-fill: #d70015;
+    --on-destructive: #ffffff;
+
+    --status-green: #30d158;
+    --status-yellow: #ffd60a;
+    --status-amber: #ff9f0a;
+    --status-red: #ff453a;
+    --on-status: #000000;
+}
+
+.night {
+    color-scheme: dark;
+
+    /* Red-only palette: keeps eyes dark-adapted. Status is told by words and
+       icons, as the hues are all red. */
+    --bg: #000000;
+    --bg-elevated: #140303;
+    --fill: #220606;
+    --fill-strong: #3a0c0c;
+    --separator: #4a1010;
+
+    --label: #ff6b5e;
+    --label-2: #e0594d;
+    --label-3: #cf5045;
+
+    --tint: #ff8a7a;
+    --tint-fill: #9e1b12;
+    --on-tint: #ffe3df;
+
+    --destructive-text: #ff8a7a;
+    --destructive-fill: #8f1810;
+    --on-destructive: #ffe3df;
+
+    --status-green: #3a0b0b;
+    --status-yellow: #6e1a12;
+    --status-amber: #8f2216;
+    --status-red: #b01e12;
+    --on-status: #ffd9d3;
+}
+
+@theme inline {
+    /* HIG semantic colours */
+    --color-label: var(--label);
+    --color-label-2: var(--label-2);
+    --color-label-3: var(--label-3);
+    --color-surface: var(--bg-elevated);
+    --color-fill: var(--fill);
+    --color-fill-strong: var(--fill-strong);
+    --color-separator: var(--separator);
+    --color-tint: var(--tint);
+    --color-tint-fill: var(--tint-fill);
+    --color-on-tint: var(--on-tint);
+
+    --color-destructive-text: var(--destructive-text);
+    --color-status-green: var(--status-green);
+    --color-status-yellow: var(--status-yellow);
+    --color-status-amber: var(--status-amber);
+    --color-status-red: var(--status-red);
+    --color-on-status: var(--on-status);
+    --color-status-green-soft: color-mix(
+        in oklab,
+        var(--status-green) 18%,
+        var(--bg-elevated)
+    );
+    --color-status-yellow-soft: color-mix(
+        in oklab,
+        var(--status-yellow) 18%,
+        var(--bg-elevated)
+    );
+    --color-status-amber-soft: color-mix(
+        in oklab,
+        var(--status-amber) 18%,
+        var(--bg-elevated)
+    );
+    --color-status-red-soft: color-mix(
+        in oklab,
+        var(--status-red) 18%,
+        var(--bg-elevated)
+    );
+
+    /* shadcn names, mapped onto the semantic tokens above */
+    --color-background: var(--bg);
+    --color-foreground: var(--label);
+    --color-card: var(--bg-elevated);
+    --color-card-foreground: var(--label);
+    --color-popover: var(--bg-elevated);
+    --color-popover-foreground: var(--label);
+    --color-primary: var(--tint-fill);
+    --color-primary-foreground: var(--on-tint);
+    --color-secondary: var(--fill);
+    --color-secondary-foreground: var(--label);
+    --color-muted: var(--fill);
+    --color-muted-foreground: var(--label-2);
+    --color-accent: var(--fill);
+    --color-accent-foreground: var(--label);
+    --color-destructive: var(--destructive-fill);
+    --color-destructive-foreground: var(--on-destructive);
+    --color-border: var(--separator);
+    --color-input: var(--separator);
+    --color-ring: var(--tint);
+
+    /* Radii: 8pt grid, soft corners */
+    --radius-xs: 0.25rem;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.375rem;
+    --radius-2xl: 1.75rem;
+
+    /* Motion: iOS-style spring-like curves */
+    --ease-ios: cubic-bezier(0.32, 0.72, 0, 1);
+    --ease-spring: cubic-bezier(0.34, 1.4, 0.64, 1);
+
+    --animate-accordion-down: accordion-down 0.2s ease-out;
+    --animate-accordion-up: accordion-up 0.2s ease-out;
+}
+
+@theme {
+    /* System font on Apple devices, Inter everywhere else */
+    --font-sans:
+        -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'SF Pro Display',
+        var(--font-inter), system-ui, sans-serif;
+
+    /* HIG type ramp. rem-based so it follows the user's text size. */
+    --text-large-title: clamp(1.75rem, 1.4rem + 1.6vw, 2.125rem);
+    --text-large-title--line-height: 1.2;
+    --text-large-title--font-weight: 700;
+    --text-large-title--letter-spacing: -0.02em;
+    --text-title-1: 1.75rem;
+    --text-title-1--line-height: 1.2;
+    --text-title-1--font-weight: 700;
+    --text-title-1--letter-spacing: -0.015em;
+    --text-title-2: 1.375rem;
+    --text-title-2--line-height: 1.25;
+    --text-title-2--font-weight: 700;
+    --text-title-2--letter-spacing: -0.01em;
+    --text-title-3: 1.25rem;
+    --text-title-3--line-height: 1.25;
+    --text-title-3--font-weight: 600;
+    --text-headline: 1.0625rem;
+    --text-headline--line-height: 1.3;
+    --text-headline--font-weight: 600;
+    --text-body: 1.0625rem;
+    --text-body--line-height: 1.3;
+    --text-callout: 1rem;
+    --text-callout--line-height: 1.3;
+    --text-subhead: 0.9375rem;
+    --text-subhead--line-height: 1.35;
+    --text-footnote: 0.8125rem;
+    --text-footnote--line-height: 1.35;
+    --text-caption: 0.75rem;
+    --text-caption--line-height: 1.35;
+
+    @keyframes accordion-down {
+        from {
+            height: 0;
+        }
+        to {
+            height: var(--radix-accordion-content-height);
+        }
+    }
+    @keyframes accordion-up {
+        from {
+            height: var(--radix-accordion-content-height);
+        }
+        to {
+            height: 0;
+        }
     }
 }
 
 @layer base {
-    * {
-        @apply border-border;
+    *,
+    ::after,
+    ::before,
+    ::backdrop,
+    ::file-selector-button {
+        border-color: var(--separator);
     }
+
+    html.large-text {
+        font-size: 118.75%;
+    }
+
+    html {
+        overscroll-behavior-y: contain;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        -webkit-tap-highlight-color: transparent;
+    }
+
     body {
-        @apply bg-background text-foreground;
+        min-height: 100dvh;
+        background-color: var(--bg);
+        color: var(--label);
+        font-size: var(--text-body);
+        line-height: var(--text-body--line-height);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        text-rendering: optimizeLegibility;
+    }
+
+    /* Avoid the 300ms tap delay and double-tap zoom on controls */
+    a,
+    button,
+    [role='button'],
+    input,
+    select,
+    textarea,
+    label,
+    summary {
+        touch-action: manipulation;
+    }
+
+    /* iOS Safari zooms into inputs below 16px */
+    input,
+    select,
+    textarea {
+        font-size: max(1rem, 16px);
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--tint);
+        outline-offset: 2px;
+    }
+}
+
+/*
+ * Materials: translucent surfaces for bars and sheets.
+ * Opaque fallback where backdrop-filter is unavailable.
+ */
+@utility material-thin {
+    background-color: var(--bg-elevated);
+    @supports (backdrop-filter: blur(1px)) or
+        (-webkit-backdrop-filter: blur(1px)) {
+        background-color: color-mix(
+            in srgb,
+            var(--bg-elevated) 60%,
+            transparent
+        );
+        -webkit-backdrop-filter: blur(12px) saturate(180%);
+        backdrop-filter: blur(12px) saturate(180%);
+    }
+}
+
+@utility material-regular {
+    background-color: var(--bg-elevated);
+    @supports (backdrop-filter: blur(1px)) or
+        (-webkit-backdrop-filter: blur(1px)) {
+        background-color: color-mix(
+            in srgb,
+            var(--bg-elevated) 76%,
+            transparent
+        );
+        -webkit-backdrop-filter: blur(20px) saturate(180%);
+        backdrop-filter: blur(20px) saturate(180%);
+    }
+}
+
+@utility material-thick {
+    background-color: var(--bg-elevated);
+    @supports (backdrop-filter: blur(1px)) or
+        (-webkit-backdrop-filter: blur(1px)) {
+        background-color: color-mix(
+            in srgb,
+            var(--bg-elevated) 88%,
+            transparent
+        );
+        -webkit-backdrop-filter: blur(30px) saturate(180%);
+        backdrop-filter: blur(30px) saturate(180%);
+    }
+}
+
+/* Safe-area padding for notches and the home indicator */
+@utility pt-safe {
+    padding-top: env(safe-area-inset-top);
+}
+@utility pb-safe {
+    padding-bottom: env(safe-area-inset-bottom);
+}
+@utility pl-safe {
+    padding-left: env(safe-area-inset-left);
+}
+@utility pr-safe {
+    padding-right: env(safe-area-inset-right);
+}
+
+/* Press feedback shared by interactive controls */
+@utility press {
+    transition:
+        transform 150ms var(--ease-ios),
+        opacity 150ms var(--ease-ios),
+        background-color 150ms var(--ease-ios);
+    &:active {
+        transform: scale(0.97);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    ::after,
+    ::before {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (prefers-contrast: more) {
+    :root {
+        --separator: #8e8e93;
+    }
+    .dark {
+        --separator: #8e8e93;
     }
 }

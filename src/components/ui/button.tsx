@@ -6,26 +6,31 @@ import { type VariantProps, cva } from 'class-variance-authority';
 import { cn } from '@/lib/utils';
 
 const buttonVariants = cva(
-    'inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50',
+    'press inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-lg text-headline font-semibold select-none disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-5 [&_svg]:shrink-0',
     {
         variants: {
             variant: {
-                default:
-                    'bg-primary text-primary-foreground hover:bg-primary/90',
-                destructive:
-                    'bg-destructive text-destructive-foreground hover:bg-destructive/90',
-                outline:
-                    'border border-input bg-background hover:bg-accent hover:text-accent-foreground',
+                // Filled: the primary action
+                default: 'bg-primary text-primary-foreground hover:opacity-90',
+                // Tinted: a softer primary action
+                tinted: 'bg-tint/15 text-tint hover:bg-tint/20',
+                // Gray: neutral secondary action
                 secondary:
-                    'bg-secondary text-secondary-foreground hover:bg-secondary/80',
-                ghost: 'hover:bg-accent hover:text-accent-foreground',
-                link: 'text-primary underline-offset-4 hover:underline',
+                    'bg-secondary text-secondary-foreground hover:bg-fill-strong',
+                // Plain: text only
+                ghost: 'text-tint hover:bg-fill',
+                outline:
+                    'border border-input bg-card text-foreground hover:bg-fill',
+                destructive:
+                    'bg-destructive text-destructive-foreground hover:opacity-90',
+                link: 'text-tint underline-offset-4 hover:underline',
             },
+            // Every size meets the 44px minimum touch target
             size: {
-                default: 'h-10 px-4 py-2',
-                sm: 'h-9 rounded-md px-3',
-                lg: 'h-11 rounded-md px-8',
-                icon: 'h-10 w-10',
+                default: 'min-h-11 px-5',
+                sm: 'min-h-11 px-4 text-subhead',
+                lg: 'min-h-12 px-6',
+                icon: 'size-11',
             },
         },
         defaultVariants: {
@@ -36,7 +41,8 @@ const buttonVariants = cva(
 );
 
 export interface ButtonProps
-    extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    extends
+        React.ButtonHTMLAttributes<HTMLButtonElement>,
         VariantProps<typeof buttonVariants> {
     asChild?: boolean;
 }
